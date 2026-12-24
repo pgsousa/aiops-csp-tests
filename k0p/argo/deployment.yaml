@@ -29,13 +29,13 @@ spec:
           \  } else {\n    console.log(\"Bounded memory fixture allocation complete\"\
           );\n    setInterval(() => {\n      if (blocks.length !== targetBlocks ||\
           \ blocks.some(value => value[0] !== 165)) {\n        process.exitCode =\
-          \ 1;\n      }\n    }, 1000);\n  }\n}\nsetTimeout(allocate, 120000);\n"
+          \ 1;\n      }\n    }, 1000);\n  }\n}\nsetTimeout(allocate, 20000);\n"
         image: docker.io/library/node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
         imagePullPolicy: IfNotPresent
         name: oom-demo
         resources:
           limits:
-            cpu: 100m
+            cpu: 1000m
             memory: 64Mi
           requests:
             cpu: 25m
