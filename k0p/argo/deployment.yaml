@@ -21,23 +21,19 @@ spec:
       - command:
         - sh
         - -c
-        - |
-          echo "Batch job started: each run holds a 64 MiB buffer"
-          sleep 20
-          for run in $(seq 1 100000); do
-            head -c 64M /dev/zero | tail -c 64M > /dev/null
-            sleep 5
-          done
+        - "echo \"Batch job started: each run holds a 64 MiB buffer\"\nsleep 20\n\
+          for run in $(seq 1 100000); do\n  head -c 64M /dev/zero | tail -c 64M >\
+          \ /dev/null\n  sleep 5\ndone\n"
         image: docker.io/library/node:22.23.4-bookworm-slim@sha256:de170b39439eb0e5a3444ad7d60b015614a381e10fecae2e30ec9e735122f38d
         imagePullPolicy: IfNotPresent
         name: oom-demo
         resources:
           limits:
             cpu: 1000m
-            memory: 64Mi
+            memory: 192Mi
           requests:
             cpu: 25m
-            memory: 32Mi
+            memory: 96Mi
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
