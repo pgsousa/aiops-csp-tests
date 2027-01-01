@@ -7,3 +7,6 @@ resources:
 - oom-r3.yaml
 - oom-max.yaml
 - oom-g1.yaml
+- oom-c1.yaml
+- oom-c2.yaml
+- oom-c3.yaml
